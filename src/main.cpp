@@ -23,7 +23,7 @@ Heater heater4(PB11, PB15, 4, "U10");
 Heater *heaters[] = {&heater1, &heater2, &heater3, &heater4};
 uint32_t loop_count=0;
 bool started = false; // 是否开启控温
-bool autoStart=true;
+bool autoStart=false; // 是否自动开始
 int duration=60;  //温度维持的时间(分钟数)
 uint32_t stableStartMs=0;
 char scmd_buffer[128];
@@ -145,7 +145,7 @@ void setup() {
   //Heater::setStarted(started); // 设置是否开启控温
   if(autoStart){
     started=true;
-    Heater::setTargetPoint(95); // 设置目标温度
+    Heater::setTargetPoint(35); // 设置目标温度
     Heater::setPidParams(1.2,0.6,6);
     Heater::setThresholds(0.3,0.35);
     duration=120;
